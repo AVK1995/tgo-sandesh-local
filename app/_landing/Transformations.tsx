@@ -6,7 +6,7 @@ import { SectionMasthead } from './SectionMasthead';
 
 /**
  * BEATS 3 / 4 · proof (§6 counter-rotating rails, LIGHT-ALT). The copy's
- * nine before/afters move right to left, its four video testimonials left
+ * nine before/afters move right to left, its 15 video testimonials left
  * to right, one rail each.
  *
  * Each before/after file is a finished card with BEFORE and AFTER set into

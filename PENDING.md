@@ -29,7 +29,7 @@ Nothing below is invented. Every open item is UNKNOWN until Atul or Sandesh supp
 
 All in `public/`, every path through `asset()`; bump `ASSET_V` in `app/_landing/asset-version.ts` on any swap.
 
-- [ ] **4 video testimonials** (`app/_landing/ConversationWall.tsx`): only the Instagram links exist. Need Vimeo ids (+ posters) for each; slots render as placeholders until then. The old funnel's 15 Vimeo films are not wired (no known match to these 4 links).
+- [x] **Video testimonials** (`app/_landing/ConversationWall.tsx`): the old funnel's 15 Vimeo films (develop branch, same order), posters from Vimeo in `public/testimonials/`. The copy's 4 Instagram links are not used.
 - [ ] **Before/afters**: `ba-01..09` (the old funnel's 9 transformmebro "Success Stories" cards) are assumed to be the copy's 9 Instagram posts, in order. Confirm or send the right images (`BEFORE_AFTERS` in `Transformations.tsx`).
 - [ ] **Hero infographic** is the doc's 406px image, shown at most 406px wide. Send an export at least 812px wide.
 - [ ] **Journey frame 5** (two men in a gym) exists only inside the low-res strip.

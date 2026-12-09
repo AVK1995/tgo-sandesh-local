@@ -1,20 +1,25 @@
 import { ClickToPlay } from './ClickToPlay';
 import { fillRow, Rail } from './Rail';
 
-/**
- * The copy's four video testimonials, as a rail moving left to right.
- *
- * Only the Instagram links exist: no video file, poster or name. Each card
- * is a labelled 9:16 placeholder until a Vimeo id + poster are filled in
- * below; `post` records which Instagram link the slot stands for.
- */
-type VideoTestimonial = { post: string; vimeoId?: string; poster?: string };
+/** The 15 client films from the previous funnel (develop branch), same order. */
+type VideoTestimonial = { vimeoId: string; name?: string };
 
 const VIDEOS: VideoTestimonial[] = [
-  { post: 'https://www.instagram.com/reel/DcTXnxMpQc_/' },
-  { post: 'https://www.instagram.com/p/DbvT_4wCfS1/' },
-  { post: 'https://www.instagram.com/p/Dah-TD-CYx0/' },
-  { post: 'https://www.instagram.com/p/DaNdQEakV5Q/' },
+  { vimeoId: '1222607026', name: 'Nithin' },
+  { vimeoId: '1222607040', name: 'Aseem' },
+  { vimeoId: '1222607044', name: 'Anish' },
+  { vimeoId: '1222607033', name: 'Vishwas' },
+  { vimeoId: '1224194347' },
+  { vimeoId: '1224194260' },
+  { vimeoId: '1224193999' },
+  { vimeoId: '1224194317' },
+  { vimeoId: '1224193992' },
+  { vimeoId: '1224194136' },
+  { vimeoId: '1224193993' },
+  { vimeoId: '1224194307' },
+  { vimeoId: '1224194290' },
+  { vimeoId: '1224193994' },
+  { vimeoId: '1224194023' },
 ];
 
 const ROW = fillRow(
@@ -26,16 +31,15 @@ export function VideoTestimonials() {
   return (
     <Rail
       dir="ltr"
-      seconds={48}
+      seconds={60}
       render={(inert) =>
         ROW.map(({ item, repeat }, i) => (
-          <div className="sdp-vt" key={`${item.post}-${i}`} aria-hidden={inert || repeat || undefined}>
+          <div className="sdp-vt" key={`${item.vimeoId}-${i}`} aria-hidden={inert || repeat || undefined}>
             <ClickToPlay
               vimeoId={item.vimeoId}
-              poster={item.poster}
+              poster={`/testimonials/vt-${item.vimeoId}.webp`}
               ratio="9 / 16"
-              label={`Video testimonial ${item.n}`}
-              note="Instagram video · file + poster needed"
+              label={item.name ? `${item.name}'s video testimonial` : `Client video testimonial ${item.n}`}
               discSize={20}
               inert={inert || repeat}
             />
