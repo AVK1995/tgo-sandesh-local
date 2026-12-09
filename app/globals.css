@@ -1,0 +1,121 @@
+/* ════════════════════════════════════════════════════════════════
+   TGO-SANDESH-RESTART · globals.css
+   PART 1 of the SDP VSL skin: the THEME token block. landing.css is
+   token-only, so the whole site re-themes from here.
+
+   THEME (Atul, 2026-12-08): Electric Lime, Carbon Black, Off White, Pure
+   White, Graphite, Neutral Border. No other hue. Lime text on a light
+   ground is unreadable, so on light bands an accent is carbon ink on a
+   solid lime slab; on dark bands it is lime text. Lime always carries
+   carbon ink, never white.
+
+   Tokens live on :root so the checkout, booking, thank-you, policy and
+   footer stylesheets read the same palette. The next/font variables they
+   reference are set on <html> by app/layout.tsx.
+================================================================ */
+
+:root {
+  /* ---- SUPPLIED PALETTE ---- */
+  --lr-lime: #C6FF00;  --lr-lime-rgb: 198,255,0;
+  --lr-carbon: #101010;  --lr-carbon-rgb: 16,16,16;
+  --lr-offwhite: #F7F7F2;
+  --lr-white: #FFFFFF;
+  --lr-graphite: #666666;
+  --lr-border: #E1E1DB;
+
+  /* ---- ACCENT ---- */
+  --brand: var(--lr-lime);  --brand-rgb: var(--lr-lime-rgb);
+  --brand-bright: var(--lr-lime);  --brand-bright-rgb: var(--lr-lime-rgb);
+  --brand-deep: var(--lr-carbon);
+
+  /* ---- LIGHT NEUTRALS ---- */
+  --bg: var(--lr-offwhite);
+  --bg-alt: var(--lr-white);
+  --card: var(--lr-white);
+  --ink: var(--lr-carbon);  --ink-rgb: var(--lr-carbon-rgb);
+  --ink-soft: var(--lr-graphite);
+  --muted: var(--lr-graphite);
+  --border: var(--lr-border);
+  --border-strong: var(--lr-border);
+
+  /* ---- DARK NEUTRALS (carbon; surfaces lift with white alpha) ---- */
+  --bg-dark: var(--lr-carbon);
+  --bg-dark-alt: var(--lr-carbon);
+  --bg-dark-elev: rgba(255,255,255,.06);
+  --ink-dark: var(--lr-white);
+  --ink-dark-soft: rgba(255,255,255,.78);
+  --muted-dark: rgba(255,255,255,.6);
+  --border-dark: rgba(255,255,255,.12);
+  --border-dark-strong: rgba(255,255,255,.22);
+
+  /* ---- FUNCTIONAL ---- */
+  --success: var(--lr-lime);
+  --danger: #C8283F;  --danger-rgb: 200,40,63;
+  --star: var(--lr-lime);
+  --gold: var(--lr-lime);
+
+  /* ---- TYPE: Barlow Condensed display + Manrope ---- */
+  --fh: var(--font-display), var(--font-body), 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
+  --fb: var(--font-body), 'Manrope', system-ui, sans-serif;
+  --fh-weight: 800;
+  --fh-weight-sub: 700;
+
+  /* ---- RADII ---- */
+  --r-sm: 6px; --r: 10px; --r-lg: 16px; --r-xl: 24px;
+
+  /* ---- ROLE ALIASES ---- */
+  --brand-soft: rgba(var(--brand-rgb), .18);
+  --brand-ring: rgba(var(--brand-rgb), .45);
+  --brand-fill: rgba(var(--brand-rgb), .16);
+  --brand-text: var(--lr-carbon);
+  --leaf: var(--brand);
+  --action: var(--lr-lime);  --action-rgb: var(--lr-lime-rgb);
+  --action-bright: var(--lr-lime);
+  --action-deep: var(--lr-lime);
+  --action-fill: rgba(var(--lr-lime-rgb), .16);
+  --accent-word: var(--lr-lime);
+  --accent-text-light: var(--lr-carbon);
+  --accent-text-dark: var(--lr-lime);
+  --cta-ink: var(--lr-carbon);
+
+  /* ---- DERIVED ---- */
+  --grad-brand:     linear-gradient(var(--lr-lime), var(--lr-lime));
+  --grad-cta:       linear-gradient(var(--lr-lime), var(--lr-lime));
+  --grad-urgency:   linear-gradient(180deg, var(--bg-dark-elev), var(--lr-carbon));
+  --grad-guarantee: linear-gradient(160deg, var(--bg-dark-elev), var(--lr-carbon) 60%);
+  --hero-stage:     var(--lr-offwhite);
+  --hero-bloom:     none;
+  --marker:         linear-gradient(var(--lr-lime), var(--lr-lime));
+  --glow-cta:       0 10px 26px rgba(var(--lr-lime-rgb), .45);
+  --glow-cta-hover: 0 14px 34px rgba(var(--lr-lime-rgb), .6);
+  --shadow-card:    0 2px 12px rgba(var(--ink-rgb), .05);
+  --shadow-card-hover: 0 10px 28px rgba(var(--ink-rgb), .12);
+  --inset-hi:       inset 0 1px 0 rgba(255,255,255,.30);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+
+html, body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--fb);
+  line-height: 1.6;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--brand-text); text-decoration: none; }
+img { max-width: 100%; height: auto; display: block; }
+button { font-family: inherit; cursor: pointer; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,25 +1,23 @@
 {
-  "name": "tgo-sandesh",
+  "name": "tgo-sandesh-restart",
   "version": "0.1.0",
   "private": true,
-  "description": "Sandesh Soans — Extreme or Nothing Protocol. Funnel (landing + free call booking) on Next.js + React 19.",
+  "description": "Sandesh Soans, The Last Restart. VSL funnel: ₹97 strategy call into a 90-day 1-on-1 programme. Next.js 15 + React 19, SDP VSL component system.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "next lint"
   },
   "dependencies": {
-    "next": "16.2.10",
-    "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "next": "^15.5.18",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   },
   "devDependencies": {
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^9",
-    "eslint-config-next": "16.2.10",
-    "typescript": "^5"
+    "@types/node": "^22.9.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.6.3"
   }
 }

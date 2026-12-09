@@ -1,9 +1,12 @@
-import type { NextConfig } from "next";
-import path from "node:path";
+import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  // Pin the workspace root so Next doesn't infer a stray parent lockfile.
-  turbopack: { root: path.resolve(__dirname) },
+  reactStrictMode: true,
+  images: {
+    formats: ['image/avif', 'image/webp'],
+    deviceSizes: [360, 640, 768, 1024, 1280],
+    minimumCacheTTL: 31536000,
+  },
 };
 
 export default nextConfig;
