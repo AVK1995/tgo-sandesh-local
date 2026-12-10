@@ -23,6 +23,7 @@ import { trackAddToCart, trackBeginCheckout, trackInitiateCheckout } from '@/lib
 import { asset } from '@/app/_landing/asset-version';
 import { SiteFooter } from '@/components/shared/SiteFooter';
 import { PaymentLogos } from '@/components/shared/PaymentLogos';
+import { SpotsLeft } from '@/components/shared/SpotsLeft';
 import {
   ArrowRightIcon,
   CardIcon,
@@ -333,6 +334,8 @@ export default function CheckoutPage() {
                 <ClockIcon />
                 <span>After paying, stay on this page. Your calendar opens within 10 seconds.</span>
               </p>
+
+              <SpotsLeft className="pay-spots" />
 
               <button type="submit" className="pay-cta" disabled={busy} ref={ctaRef}>
                 {busy ? <span>Opening payment</span> : <CtaLabel />}

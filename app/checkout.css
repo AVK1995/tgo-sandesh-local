@@ -675,3 +675,5 @@
   .sm-pay { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
 }
 @media (prefers-reduced-motion: reduce) { .sm-pay .pay-stuck { transition: none; } }
+
+.pay-spots.spots-left { display: flex; justify-content: center; margin: 4px 0 14px; }

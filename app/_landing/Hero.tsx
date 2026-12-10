@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import { SpotsLeft } from '@/components/shared/SpotsLeft';
 import { CtaButton } from './CtaLockup';
 import { HeroCard } from './HeroCard';
 import { ShieldCheckIcon } from './icons';
@@ -43,6 +44,7 @@ export function Hero() {
 
         <div className="sdp-hero-cta" data-sdp-reveal style={d('.2s')}>
           <CtaButton />
+          <SpotsLeft />
         </div>
 
         <div data-sdp-reveal style={d('.26s')}>

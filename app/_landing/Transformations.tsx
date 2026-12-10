@@ -29,8 +29,8 @@ const BEFORE_AFTERS: BeforeAfter[] = [
 ];
 
 /* Pre-load box only: the image keeps its own ratio once it arrives. */
-const BA_W = 860;
-const BA_H = 900;
+const BA_W = 680;
+const BA_H = 760;
 
 const BA_ROW = fillRow(
   BEFORE_AFTERS.map((b, i) => ({ ...b, n: i + 1 })),

@@ -63,7 +63,7 @@ export function ClickToPlay({
         >
           {poster ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img className="sdp-play-poster" src={asset(poster)} alt="" decoding="async" />
+            <img className="sdp-play-poster" src={asset(poster)} alt="" width={405} height={720} fetchPriority="low" decoding="async" />
           ) : (
             <span className="sdp-play-film" />
           )}
