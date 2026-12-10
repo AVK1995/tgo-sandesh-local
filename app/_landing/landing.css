@@ -1101,3 +1101,9 @@
     padding: 6px 22px 10px;
   }
 }
+
+.sdp-flag {
+  display: inline-block; width: 1.3em; height: .87em;
+  vertical-align: -.06em; margin-right: .15em;
+  border-radius: 2px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .12);
+}

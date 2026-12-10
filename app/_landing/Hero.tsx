@@ -28,7 +28,8 @@ export function Hero() {
         </div>
 
         <h1 className="sdp-h1" data-sdp-reveal style={d('.1s')}>
-          <span className="sdp-h1-pre">India&apos;s 1st All Natural Bodybuilding Federation Pro Coach Reveals His</span>{' '}
+          <span className="sdp-h1-pre">
+            <IndiaFlag /> India&apos;s 1st All Natural Bodybuilding Federation Pro Coach Reveals His</span>{' '}
           <span className="sdp-h1-main">
             <span className="sdp-slab">Permanent</span> Physique Transformation Method
           </span>{' '}
@@ -52,5 +53,17 @@ export function Hero() {
         </div>
       </div>
     </section>
+  );
+}
+
+function IndiaFlag() {
+  return (
+    <svg className="sdp-flag" viewBox="0 0 30 20" aria-hidden>
+      <rect width="30" height="20" fill="#fff" />
+      <rect width="30" height="6.67" fill="#FF9933" />
+      <rect y="13.33" width="30" height="6.67" fill="#138808" />
+      <circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" strokeWidth="0.6" />
+      <circle cx="15" cy="10" r="0.6" fill="#000080" />
+    </svg>
   );
 }
