@@ -626,6 +626,7 @@
 .sdp-coach-name-sep { color: var(--brand-bright); }
 
 .sdp-journey-wrap { max-width: 1040px; margin: 0 auto; }
+.sdp-root .sdp-journey.sdp-journey-dup { display: none; }
 .sdp-root .sdp-journey { display: flex; align-items: center; justify-content: center; gap: 10px; }
 .sdp-journey-step { flex: 1 1 0; min-width: 0; }
 .sdp-journey-frame {
@@ -963,16 +964,22 @@
   .sdp-hero { padding: 24px 0 44px; }
   .sdp-proof-rails { --ba-h: 300px; --vt-h: 320px; gap: 16px; }
 
-  /* Phone: the journey becomes a swipe row read left to right; the arrows
-     stay between frames so the order still reads. */
+  /* Each copy carries its own trailing gap so the two halves are equal and the -50% loop is seamless. */
   .sdp-journey-wrap { margin-inline: -22px; }
-  .sdp-root .sdp-journey {
-    justify-content: flex-start; overflow-x: auto; padding: 4px 22px 10px;
-    scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
+  .sdp-journey-rail {
+    overflow: hidden; padding: 4px 0 10px;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
   }
-  .sdp-root .sdp-journey::-webkit-scrollbar { display: none; }
-  .sdp-journey-step { flex: 0 0 38vw; scroll-snap-align: start; }
+  .sdp-journey-track {
+    display: flex; width: max-content; will-change: transform;
+    animation: sdpWaRtl 28s linear infinite;
+  }
+  .sdp-journey-rail:hover .sdp-journey-track,
+  .sdp-journey-rail:active .sdp-journey-track { animation-play-state: paused; }
+  .sdp-root .sdp-journey { justify-content: flex-start; flex: 0 0 auto; padding-right: 10px; }
+  .sdp-root .sdp-journey.sdp-journey-dup { display: flex; }
+  .sdp-journey-step { flex: 0 0 38vw; }
   .sdp-root .sdp-coach-body { margin-top: 36px; }
 }
 
@@ -1085,6 +1092,9 @@
   .sdp-wa-row.ltr .sdp-wa-track,
   .sdp-wa-row.rtl .sdp-wa-track { animation: none; transform: none; }
   .sdp-wa-dup { display: none; }
+  .sdp-journey-track { animation: none; }
+  .sdp-root .sdp-journey.sdp-journey-dup { display: none; }
+  .sdp-journey-rail { overflow-x: auto; -webkit-mask-image: none; mask-image: none; padding-inline: 22px; }
   .sdp-wa-row {
     overflow-x: auto; -webkit-overflow-scrolling: touch;
     -webkit-mask-image: none; mask-image: none;

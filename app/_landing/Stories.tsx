@@ -6,9 +6,7 @@ import { MediaPlaceholder } from './MediaPlaceholder';
 /**
  * Sandesh's own journey (§1 sequence), the copy's five-frame strip read left
  * to right, rebuilt from the full-size originals so it is not a 485px image
- * stretched. Bare photos crop to a shared 3:4 tile; the Instagram screenshot
- * carries its own type, so it is shown whole. Frame 5 exists only inside the
- * low-res strip, so it is a placeholder until a full-size file is supplied.
+ * stretched. Every photo crops to a shared 3:4 tile.
  */
 type Frame = {
   src: string;
@@ -22,13 +20,7 @@ type Frame = {
 
 const FRAMES: Frame[] = [
   { src: '/sandesh/story-1.webp', w: 900, h: 1200, alt: 'Sandesh as a skinny teenager, flexing', pos: '50% 30%' },
-  {
-    src: '/sandesh/story-2.webp',
-    w: 900,
-    h: 1373,
-    alt: 'Instagram post: Transformation Challenge 11, Top 20, Sandesh Soans',
-    fit: 'contain',
-  },
+  { src: '/sandesh/story-2b.webp', w: 364, h: 750, alt: 'Sandesh standing in a gym in black shorts', pos: '50% 20%' },
   {
     src: '/sandesh/story-3.webp',
     w: 900,
@@ -37,12 +29,28 @@ const FRAMES: Frame[] = [
     pos: '50% 22%',
   },
   { src: '/sandesh/portrait.webp', w: 950, h: 1689, alt: 'Sandesh seated in the gym in a navy tank', pos: '50% 38%' },
-  { src: '', w: 3, h: 4, alt: 'Sandesh with another man in a gym', note: 'Strip frame 5 · full-size photo needed' },
+  { src: '/sandesh/story-5b.webp', w: 442, h: 750, alt: 'Sandesh in the gym pointing to a client showing his abs', pos: '50% 20%' },
 ];
 
+/* Phones auto-scroll the strip: the second copy exists only so the -50% loop is seamless. */
 export function Journey() {
   return (
-    <ol className="sdp-journey" aria-label="Sandesh's journey, left to right">
+    <div className="sdp-journey-rail">
+      <div className="sdp-journey-track">
+        <JourneyList />
+        <JourneyList dup />
+      </div>
+    </div>
+  );
+}
+
+function JourneyList({ dup = false }: { dup?: boolean }) {
+  return (
+    <ol
+      className={dup ? 'sdp-journey sdp-journey-dup' : 'sdp-journey'}
+      aria-label={dup ? undefined : "Sandesh's journey, left to right"}
+      aria-hidden={dup || undefined}
+    >
       {FRAMES.map((f, i) => (
         <Fragment key={f.alt}>
           <li className="sdp-journey-step">
