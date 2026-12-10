@@ -1,5 +1,4 @@
 import type { CSSProperties } from 'react';
-import { feeLabel } from '@/lib/site';
 import { CtaButton } from './CtaLockup';
 import { HeroCard } from './HeroCard';
 import { ShieldCheckIcon } from './icons';
@@ -28,7 +27,7 @@ export function Hero() {
         </div>
 
         <h1 className="sdp-h1" data-sdp-reveal style={d('.1s')}>
-          <span className="sdp-h1-pre">4-Time Natural Bodybuilding Pro Reveals His</span>{' '}
+          <span className="sdp-h1-pre">India&apos;s 1st All Natural Bodybuilding Federation Pro Coach Reveals His</span>{' '}
           <span className="sdp-h1-main">
             <span className="sdp-slab">Permanent</span> Physique Transformation Method
           </span>{' '}
@@ -44,9 +43,6 @@ export function Hero() {
 
         <div className="sdp-hero-cta" data-sdp-reveal style={d('.2s')}>
           <CtaButton />
-          <p className="sdp-hero-price">
-            <span className="sdp-slab">{feeLabel}</span> To Start
-          </p>
         </div>
 
         <div data-sdp-reveal style={d('.26s')}>

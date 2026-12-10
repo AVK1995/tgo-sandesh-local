@@ -1,6 +1,6 @@
 import { StarIcon } from './icons';
 
-/** BEAT 0b · the hero's stat row. The copy's fourth cell (₹97 To Start) sits above it, under the CTA. */
+/** BEAT 0b · the hero's stat row. */
 const CREDS = [
   { num: '1000+', lbl: 'Success Stories' },
   { num: '10+ Years', lbl: 'Coaching Experience' },
