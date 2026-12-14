@@ -3,7 +3,12 @@
 /**
  *   checkout -> PAYMENT -> /book-a-call -> BOOKING -> /thank-you
  *
- * The buyer has paid AND booked, so this page prepares them for the call.
+ * The buyer has paid AND booked, but the call is only CONFIRMED once they
+ * message on WhatsApp (14 Dec 2026, modelled on the fitwithrupali thank-you).
+ * So the hero's one job is that message: "WAIT!", Sandesh's face, two lines,
+ * one WhatsApp button, which is also docked to the foot of the screen on
+ * phones from first paint.
+ *
  * It FIRES NOTHING: GA4's purchase went from the booking page keyed on the
  * payment id, Meta's Purchase from the webhook, and Schedule from Cal's
  * bookingSuccessful on /book-a-call. There is no CTA to book here; on a page
@@ -14,17 +19,33 @@ import { Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 
 import { SiteFooter } from '@/components/shared/SiteFooter';
-import { EMAIL_LABEL, LEGAL } from '@/lib/legal';
+import { EMAIL_LABEL, LEGAL, PHONE_DIGITS } from '@/lib/legal';
 import {
   HAVE_READY,
-  OFFER_PENDING,
   PROGRAMME_TITLE,
   START_COVERS,
-  START_DURATION,
   START_TITLE,
-  START_WITH,
 } from '@/lib/offer';
-import { CheckIcon, SealCheckIcon } from '@/components/shared/icons';
+import { WhatsappIcon } from '@/components/shared/icons';
+
+/* The number is LEGAL's, never a literal here, so this button and the
+   footer can never disagree. Text and params are the client's link, as is. */
+const WA_TEXT = "Hey, I've booked a call. What's the next step to confirm my call?";
+const WHATSAPP_URL = `https://api.whatsapp.com/send/?${new URLSearchParams({
+  phone: PHONE_DIGITS,
+  text: WA_TEXT,
+  type: 'phone_number',
+  app_absent: '0',
+})}`;
+
+function WhatsAppCta() {
+  return (
+    <a className="ty-wa" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+      <WhatsappIcon size={22} />
+      <span>Click Here</span>
+    </a>
+  );
+}
 
 export default function ThankYouPage() {
   return (
@@ -43,33 +64,26 @@ function ThankYou() {
     <div className="sm-ty">
       <section className="ty-sec ty-dark ty-hero">
         <div className="ty-wrap">
-          <span className="ty-seal" aria-hidden>
-            <SealCheckIcon />
-          </span>
-          <span className="ty-badge">Booking confirmed</span>
           <h1 className="ty-h1">
-            Your call is <em>booked.</em>
+            <em>WAIT!</em> Your Strategy Call Has Not Been Confirmed Yet&hellip;
           </h1>
-          <p className="ty-sub">
-            The details are on their way to the email address you booked with. Put it in your
-            calendar now, while it is in front of you.
+
+          <div className="ty-avatar">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/sandesh/circle.webp" alt="Sandesh Soans" width={520} height={520} />
+          </div>
+
+          <p className="ty-lead">
+            You&rsquo;ve just <strong>completed the first step</strong>.
+          </p>
+          <p className="ty-lead">
+            Connect on WhatsApp to{' '}
+            <strong>get the next steps to confirm your strategy call</strong>.
           </p>
 
-          <ul className="ty-chips">
-            <li>
-              <span className="ty-tick" aria-hidden>
-                <CheckIcon />
-              </span>
-              Confirmation by email, with your joining details
-            </li>
-            <li>
-              <span className="ty-tick" aria-hidden>
-                <CheckIcon />
-              </span>
-              {START_WITH}
-              {START_DURATION ? ` · ${START_DURATION}` : ''}
-            </li>
-          </ul>
+          <div className="ty-cta">
+            <WhatsAppCta />
+          </div>
         </div>
       </section>
 
@@ -80,17 +94,10 @@ function ThankYou() {
             <em>{START_TITLE}</em>
           </h2>
 
-          {OFFER_PENDING || START_COVERS.length === 0 ? (
-            <div className="ty-pending" role="note">
-              <b>Pre-launch · this section is not written yet</b>
-              <p>
-                The copy does not say what the call covers, what it is not, or how long it runs,
-                so this page says nothing about it rather than inventing it. Fill{' '}
-                <code>START_COVERS</code>, <code>START_WITH</code> and <code>START_DURATION</code>{' '}
-                in <code>lib/offer.ts</code> and set <code>OFFER_PENDING</code> to false.
-              </p>
-            </div>
-          ) : (
+          {/* The pre-launch placeholder that stood here was removed on the
+              client's call (14 Dec 2026). With START_COVERS empty the section
+              is the title and the note; fill it and the cards appear. */}
+          {START_COVERS.length > 0 && (
             <ol className="ty-ord-grid">
               {START_COVERS.map((c, i) => (
                 <li key={c}>
@@ -150,6 +157,12 @@ function ThankYou() {
       </section>
 
       <SiteFooter />
+
+      {/* Phone-only docked copy of the hero button. Visible from first paint:
+          no observer, no timer, no entrance transition. */}
+      <div className="ty-dock">
+        <WhatsAppCta />
+      </div>
     </div>
   );
 }

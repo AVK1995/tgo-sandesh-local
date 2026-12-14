@@ -71,58 +71,78 @@
 .sm-ty .ty-dark .ty-sub a:hover { border-bottom: 1px solid var(--brand-bright); }
 
 .sm-ty .ty-hero { text-align: center; }
-.sm-ty .ty-seal {
-  display: grid; place-items: center;
-  width: 78px; height: 78px; margin: 0 auto 22px;
-  border-radius: 20px;
-  background: var(--grad-brand);
-  color: var(--cta-ink);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, .34);
-}
-.sm-ty .ty-seal svg { stroke: currentColor; fill: none; stroke-width: 1.9; }
+.sm-ty .ty-hero .ty-h1 { max-width: 900px; margin-left: auto; margin-right: auto; }
 
-.sm-ty .ty-badge {
-  display: inline-block;
-  font-family: var(--fb); font-size: 10.5px; font-weight: 700;
-  letter-spacing: .14em; text-transform: uppercase;
-  color: var(--cta-ink); background: var(--action, var(--brand));
-  border-radius: 999px; padding: 8px 15px; margin-bottom: 20px;
-}
-
-.sm-ty .ty-chips {
-  list-style: none; margin: 0; padding: 0;
-  display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
-}
-.sm-ty .ty-chips li {
-  display: inline-flex; align-items: center; gap: 8px;
-  font-family: var(--fb); font-size: 12px; font-weight: 600; letter-spacing: .02em;
-  color: var(--ink-dark-soft);
+/* Sandesh in a circle: lime ring, soft lime halo. The file is a square
+   head-and-shoulders crop of portrait.webp (public/sandesh/circle.webp). */
+.sm-ty .ty-avatar {
+  width: clamp(170px, 42vw, 224px); aspect-ratio: 1; margin: 30px auto 28px;
+  border-radius: 50%; overflow: hidden;
+  border: 3px solid var(--brand-bright);
+  box-shadow: 0 0 0 8px rgba(var(--brand-bright-rgb), .16), 0 18px 44px rgba(0, 0, 0, .45);
   background: var(--bg-dark-alt);
-  border: 1px solid var(--border-dark-strong);
-  border-radius: 999px; padding: 9px 16px;
 }
-.sm-ty .ty-tick {
-  flex: 0 0 16px; width: 16px; height: 16px; border-radius: 50%;
-  background: var(--brand); color: var(--cta-ink);
-  display: grid; place-items: center;
-}
-.sm-ty .ty-tick svg { stroke: currentColor; fill: none; stroke-width: 3; }
+.sm-ty .ty-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
-.sm-ty .ty-pending {
-  max-width: 820px; margin: 0 auto;
-  padding: 18px 20px;
-  background: var(--action-fill, var(--brand-soft));
-  border: 1px solid var(--action, var(--brand));
-  border-left: 4px solid var(--action-deep, var(--brand-deep));
-  border-radius: 0 var(--r) var(--r) 0;
-  text-align: left;
+.sm-ty .ty-lead {
+  max-width: 600px; margin: 0 auto; text-align: center; text-wrap: balance;
+  font-size: 17px; line-height: 1.6; color: var(--ink-dark-soft);
 }
-.sm-ty .ty-pending b {
-  display: block; margin-bottom: 7px;
-  font-family: var(--fb); font-size: 10.5px; font-weight: 700;
-  letter-spacing: .14em; text-transform: uppercase; color: var(--ink);
+.sm-ty .ty-lead + .ty-lead { margin-top: 10px; }
+.sm-ty .ty-lead strong { color: var(--ink-dark); font-weight: 700; }
+
+.sm-ty .ty-cta { margin-top: 30px; }
+
+/* The WhatsApp button. WhatsApp green, the one colour outside the token set,
+   same as the booking page's WhatsApp rescue button (bookacall.css). */
+.sm-ty .ty-wa {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-width: 280px; min-height: 60px; padding: 0 40px;
+  border-radius: var(--r-lg, 12px);
+  background: #1FA855; color: #fff;
+  font-family: var(--fb); font-size: 20px; font-weight: 800; letter-spacing: .01em;
+  text-decoration: none;
+  box-shadow: 0 0 0 5px rgba(31, 168, 85, .22), 0 14px 34px rgba(31, 168, 85, .32);
+  transition: transform .2s, filter .2s, box-shadow .2s;
 }
-.sm-ty .ty-pending p { margin: 0; font-size: 14px; line-height: 1.7; color: var(--ink); }
+/* A light sweep crossing the button on a loop, as on the reference.
+   transform only, so it never repaints the button. */
+.sm-ty .ty-wa::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 38%; z-index: -1;
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, .34), transparent);
+  transform: translateX(-130%) skewX(-18deg);
+  animation: tyWaSweep 2.8s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes tyWaSweep {
+  0%, 35% { transform: translateX(-130%) skewX(-18deg); }
+  75%, 100% { transform: translateX(330%) skewX(-18deg); }
+}
+.sm-ty .ty-wa svg { flex: 0 0 auto; }
+.sm-ty .ty-wa:hover { transform: translateY(-2px); filter: brightness(1.06); }
+.sm-ty .ty-wa:active { transform: translateY(0) scale(.98); }
+.sm-ty .ty-wa:focus-visible { outline: 3px solid var(--brand-bright); outline-offset: 4px; }
+
+/* Phone-only dock. Hidden from 768px up, where the hero button is enough. */
+.sm-ty .ty-dock { display: none; }
+@media (max-width: 767px) {
+  .sm-ty { padding-bottom: calc(86px + env(safe-area-inset-bottom)); }
+  .sm-ty .ty-dock {
+    display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 999;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background: linear-gradient(180deg, var(--bg-dark-alt), var(--bg-dark));
+    border-top: 1px solid rgba(var(--brand-rgb), .4);
+    box-shadow: 0 -16px 40px rgba(0, 0, 0, .4);
+  }
+  .sm-ty .ty-wa { display: flex; width: 100%; min-width: 0; padding: 0 20px; font-size: 19px; }
+  .sm-ty .ty-lead { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sm-ty .ty-wa::after { animation: none; opacity: 0; }
+  .sm-ty .ty-wa:hover,
+  .sm-ty .ty-wa:active { transform: none; }
+}
 
 .sm-ty .ty-ord-grid {
   list-style: none; margin: 0 auto; padding: 0;
@@ -205,8 +225,6 @@
 }
 @media (max-width: 640px) {
   .sm-ty .ty-sec { padding: 56px 0; }
-  .sm-ty .ty-seal { width: 66px; height: 66px; border-radius: 17px; }
-  .sm-ty .ty-chips li { font-size: 11px; padding: 8px 13px; }
   .sm-ty .ty-ord-grid li { padding: 22px; }
   .sm-ty .ty-note { text-align: left; }
 }

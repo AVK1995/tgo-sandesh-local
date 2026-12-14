@@ -3,8 +3,8 @@ import type { Metadata } from 'next';
 import '../thankyou.css';
 
 export const metadata: Metadata = {
-  title: 'Your call is booked',
-  description: 'Payment received and your slot is booked.',
+  title: 'WAIT! Confirm Your Strategy Call',
+  description: 'Your strategy call is not confirmed yet. Connect on WhatsApp for the next step.',
   robots: { index: false, follow: false },
 };
 
