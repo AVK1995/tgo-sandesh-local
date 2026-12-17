@@ -16,6 +16,7 @@ Nothing below is invented. Every open item is UNKNOWN until Atul or Sandesh supp
 ## 1 · Blocks money or a booking
 
 - [ ] **Env values** (`.env.example` → `.env.local` + Vercel): all of Razorpay, Meta, GA4, Clarity, Pabbly, `NEXT_PUBLIC_SITE_URL`.
+- [ ] **Visitor form webhook.** `PABBLY_VISITOR_WEBHOOK_URL` (`.env.local` + Vercel): the Pabbly workflow for the landing page's visitor form (the modal with four questions). Separate from `PABBLY_WEBHOOK_URL`, which only receives sales. Until it is set, the form shows visitors a "could not send" message.
 - [ ] **Cal.com event.** `lib/booking.ts` `CAL_LINK = 'transformmebro/1-1-physique-transformation'` is carried from the old funnel (the free Extreme or Nothing call). Confirm it is the event for this ₹97 strategy call, or send the new one. Leave the event type's own redirect EMPTY in Cal, or `Schedule` never fires and the buyer skips `/thank-you`.
 - [ ] **What the ₹97 call covers.** `START_COVERS` in `lib/offer.ts` is empty, so the checkout shows `[TODO: the line items this ₹97 includes]` (desktop) and the thank-you shows a "Pre-launch · this section is not written yet" note. The copy never describes the call itself. `START_DURATION` (call length) is empty and simply hidden.
 
