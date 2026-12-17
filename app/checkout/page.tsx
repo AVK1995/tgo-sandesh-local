@@ -19,7 +19,9 @@ import { feeLabel } from '@/lib/site';
 import { LEGAL } from '@/lib/legal';
 import { OFFER_PENDING, START_TITLE } from '@/lib/offer';
 import { collectSignals } from '@/lib/client-signals';
+import { countryByCode } from '@/lib/countries';
 import { trackAddToCart, trackBeginCheckout, trackInitiateCheckout } from '@/lib/track';
+import { readVisitor } from '@/lib/visitor-cookie';
 import { asset } from '@/app/_landing/asset-version';
 import { SiteFooter } from '@/components/shared/SiteFooter';
 import { PaymentLogos } from '@/components/shared/PaymentLogos';
@@ -96,6 +98,14 @@ const COUNTRIES: { iso: string; dial: string; label: string }[] = [
   { iso: 'za', dial: '+27', label: 'South Africa (+27)' },
 ];
 
+/* The landing page's visitor form offers every country. One that is not listed
+   above is appended, or that visitor's carried-over number would lose its code. */
+function countryOptions(iso: string) {
+  if (COUNTRIES.some((c) => c.iso === iso)) return COUNTRIES;
+  const c = countryByCode(iso.toUpperCase());
+  return [...COUNTRIES, { iso, dial: c.dial, label: `${c.name} (${c.dial})` }];
+}
+
 type Fields = {
   firstName: string;
   lastName: string;
@@ -115,6 +125,21 @@ export default function CheckoutPage() {
   const [touched, setTouched] = useState(false);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState('');
+
+  /* Filled from the landing page's visitor form, if they sent it. Only blanks:
+     never over something already typed. */
+  useEffect(() => {
+    const saved = readVisitor();
+    if (!saved) return;
+    setF((s) => ({
+      firstName: s.firstName || saved.firstName,
+      lastName: s.lastName || saved.lastName,
+      email: s.email || saved.email,
+      ...(s.phone
+        ? { country: s.country, phone: s.phone }
+        : { country: saved.countryCode.toLowerCase(), phone: saved.phone }),
+    }));
+  }, []);
 
   /* The sticky button shows only while the inline one is off screen, so the
      page never shows two copies of the same CTA at once. */
@@ -149,7 +174,8 @@ export default function CheckoutPage() {
   }, [f]);
   const valid = v.firstName && v.lastName && v.email && v.phone;
 
-  const dial = COUNTRIES.find((c) => c.iso === f.country)?.dial ?? '+91';
+  const countries = countryOptions(f.country);
+  const dial = countries.find((c) => c.iso === f.country)?.dial ?? '+91';
   const e164 = `${dial}${f.phone}`.replace(/\D/g, '');
 
   const startPayment = async (e: React.FormEvent) => {
@@ -304,7 +330,7 @@ export default function CheckoutPage() {
                       value={f.country}
                       onChange={(e) => setF((s) => ({ ...s, country: e.target.value }))}
                     >
-                      {COUNTRIES.map((c) => (
+                      {countries.map((c) => (
                         <option key={c.iso} value={c.iso}>
                           {c.label}
                         </option>

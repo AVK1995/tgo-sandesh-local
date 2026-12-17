@@ -12,6 +12,7 @@ import { Method } from './Method';
 import { ScrollReveal } from './ScrollReveal';
 import { StickyCta } from './StickyCta';
 import { Transformations } from './Transformations';
+import { VisitorModal } from './VisitorModal';
 
 /**
  * Sandesh Soans · The Last Restart™, the 1-on-1 Permanent Physique Strategy
@@ -28,25 +29,29 @@ import { Transformations } from './Transformations';
  *   10 faq                  §5 ruled ledger                LIGHT
  *   11 finale               the peak                       DARK
  *   12 sticky cta           chrome
+ *   -- visitor form         modal, after a few seconds
  *
  * Proof sits above For-You-If because the copy puts it there. Beat 9 (Two
  * Choices) is absent: the copy has none.
  */
 export default function LandingPage() {
   return (
-    <main className="sdp-root">
-      <ScrollReveal />
-      <AnnounceStrip />
-      <Hero />
-      <Transformations />
-      <ForYouIf />
-      <Expert />
-      <Method />
-      <Included />
-      <Guarantee />
-      <Faq />
-      <Finale />
-      <StickyCta />
-    </main>
+    <>
+      <main className="sdp-root">
+        <ScrollReveal />
+        <AnnounceStrip />
+        <Hero />
+        <Transformations />
+        <ForYouIf />
+        <Expert />
+        <Method />
+        <Included />
+        <Guarantee />
+        <Faq />
+        <Finale />
+        <StickyCta />
+      </main>
+      <VisitorModal />
+    </>
   );
 }

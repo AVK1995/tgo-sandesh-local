@@ -1,0 +1,161 @@
+/* visitor-modal.css · scope .vm · token-only
+   The form body scrolls above a fixed foot, so Submit is always on
+   screen. A bottom sheet on phones. */
+
+.vm {
+  position: fixed; inset: 0; z-index: 1200;
+  display: grid; place-items: center; padding: 20px;
+  background: rgba(var(--ink-rgb), .72);
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+  font-family: var(--fb); color: var(--ink);
+  animation: vmFade .25s ease-out;
+}
+@keyframes vmFade { from { opacity: 0; } }
+@keyframes vmRise { from { opacity: 0; transform: translateY(18px); } }
+
+.vm-panel {
+  position: relative; display: flex; flex-direction: column;
+  width: min(540px, 100%); max-height: calc(100dvh - 124px);
+  background: var(--bg); border-radius: var(--r-xl);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .45);
+  animation: vmRise .35s cubic-bezier(.16, 1, .3, 1);
+}
+.vm-panel:focus { outline: none; }
+
+/* Above the panel, not in it: there is no header to hold it, and inside it
+   would cover the fields as they scroll. */
+.vm-close {
+  position: absolute; right: 4px; bottom: calc(100% + 10px);
+  width: 40px; height: 40px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--card); border: 0; color: var(--ink); font-size: 15px; line-height: 1;
+  transition: background .2s;
+}
+.vm-close:hover { background: var(--brand); }
+
+.vm-title {
+  font-family: var(--fh); font-weight: var(--fh-weight);
+  font-size: clamp(27px, 4vw, 34px); line-height: 1.08; letter-spacing: -.005em;
+}
+.vm-sub { margin-top: 8px; font-size: 14.5px; line-height: 1.6; color: var(--ink-dark-soft); }
+
+.vm-form { display: flex; flex-direction: column; min-height: 0; flex: 1 1 auto; }
+.vm-body {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  display: flex; flex-direction: column; gap: 18px; padding: 28px 28px 22px;
+}
+.vm-field label,
+.vm-label { display: block; margin-bottom: 8px; font-size: 14.5px; font-weight: 700; line-height: 1.4; }
+
+/* 16px inputs: anything smaller makes iOS zoom the page on focus. */
+.vm-input,
+.vm-select,
+.vm-phone {
+  width: 100%; min-height: 52px;
+  background: var(--card); color: var(--ink);
+  border: 1px solid #C9C9C1; border-radius: var(--r);
+  font-family: var(--fb); font-size: 16px;
+  transition: border-color .15s, box-shadow .15s;
+}
+.vm-input { padding: 12px 15px; }
+.vm input::placeholder { color: #85857D; opacity: 1; }
+.vm-input:focus,
+.vm-select:focus-visible,
+.vm-phone:focus-within {
+  outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px var(--brand-ring);
+}
+.vm-input.is-invalid,
+.vm-select.is-invalid,
+.vm-phone.is-invalid { border-color: var(--danger); }
+.vm-error { margin-top: 6px; font-size: 13px; font-weight: 600; line-height: 1.45; color: var(--danger); }
+
+.vm-phone { display: flex; align-items: stretch; }
+.vm-code {
+  flex: 0 0 auto; display: inline-flex; align-items: center; gap: 8px;
+  padding: 0 11px 0 13px; border: 0; border-right: 1px solid #C9C9C1;
+  border-radius: calc(var(--r) - 1px) 0 0 calc(var(--r) - 1px);
+  background: var(--bg); color: var(--ink); font-size: 15px; font-weight: 700;
+}
+.vm-code:hover { background: var(--brand-fill); }
+.vm-phone > input {
+  flex: 1; min-width: 0; padding: 12px 15px; border: 0; outline: none;
+  background: transparent; color: var(--ink); font: inherit;
+}
+/* The ISO code, not a flag emoji: Windows has none and prints bare letters. */
+.vm-chip {
+  min-width: 29px; padding: 3px 5px; border-radius: 4px; text-align: center;
+  background: var(--ink); color: var(--brand-bright);
+  font-size: 10.5px; font-weight: 800; letter-spacing: .06em; line-height: 1.3;
+}
+.vm-caret { display: grid; flex: 0 0 auto; transition: transform .2s; }
+.vm-caret.is-open { transform: rotate(180deg); }
+
+.vm-select {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 15px; text-align: left; line-height: 1.35;
+}
+.vm-select.is-empty { color: #6F6F68; }
+
+/* Portalled into .vm; DropPanel sets left, width, max-height and top/bottom. */
+.vm-drop {
+  position: fixed; z-index: 5; display: flex; flex-direction: column; overflow: hidden;
+  background: var(--card); border: 1px solid var(--ink); border-radius: var(--r);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, .28);
+}
+.vm-search {
+  flex: 0 0 auto; margin: 10px 10px 6px; padding: 10px 13px;
+  border: 1px solid #C9C9C1; border-radius: var(--r-sm); outline: none;
+  background: var(--bg); color: var(--ink); font-family: var(--fb); font-size: 16px;
+}
+.vm-search:focus { border-color: var(--ink); box-shadow: 0 0 0 3px var(--brand-ring); }
+.vm-list {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  list-style: none; padding: 0 6px 6px;
+}
+.vm-list.is-solo { padding-top: 6px; }
+.vm-option {
+  display: flex; align-items: center; gap: 11px; padding: 10px 11px;
+  border-radius: var(--r-sm); font-size: 15px; line-height: 1.4; cursor: pointer;
+}
+.vm-option:hover { background: var(--bg); }
+.vm-option.is-active { background: var(--brand-fill); }
+.vm-option[aria-selected="true"] { background: var(--brand); font-weight: 700; }
+.vm-option[aria-selected="true"].is-active { box-shadow: inset 0 0 0 1.5px var(--ink); }
+.vm-option-name { flex: 1; min-width: 0; }
+.vm-option-dial { font-weight: 600; font-variant-numeric: tabular-nums; }
+.vm-empty { padding: 12px 11px; font-size: 14px; color: var(--ink-soft); }
+
+.vm-foot {
+  flex: 0 0 auto; padding: 16px 28px calc(18px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--border); text-align: center;
+}
+.vm-foot .vm-error { margin: 0 0 12px; }
+.vm-submit {
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+  width: 100%; min-height: 54px; padding: 10px 26px;
+  border: 0; border-radius: var(--r-lg);
+  background: var(--grad-cta); color: var(--cta-ink); box-shadow: var(--glow-cta);
+  font-family: var(--fh); font-weight: var(--fh-weight); font-size: 21px;
+  letter-spacing: .02em; text-transform: uppercase;
+  transition: filter .2s, transform .2s;
+}
+.vm-submit:hover:not(:disabled) { filter: brightness(1.05); transform: translateY(-1px); }
+.vm-submit:disabled { opacity: .65; cursor: progress; }
+.vm-submit:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.vm-close:focus-visible { outline: 2px solid var(--brand-bright); outline-offset: 2px; }
+.vm-privacy { margin-top: 11px; font-size: 12.5px; color: var(--ink-soft); }
+.vm-privacy a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+
+.vm-done { padding: 46px 32px; text-align: center; background: var(--bg-dark); color: var(--ink-dark); border-radius: inherit; }
+.vm-done-mark {
+  display: grid; place-items: center; width: 62px; height: 62px; margin: 0 auto 18px;
+  border-radius: 50%; background: var(--brand); color: var(--cta-ink);
+}
+
+@media (max-width: 600px) {
+  .vm { padding: 0; place-items: end stretch; }
+  .vm-panel { width: 100%; max-height: calc(100dvh - 72px); border-radius: var(--r-xl) var(--r-xl) 0 0; }
+  .vm-body { padding: 24px 20px 18px; gap: 16px; }
+  .vm-close { right: 14px; }
+  .vm-foot { padding: 14px 20px calc(14px + env(safe-area-inset-bottom)); }
+}
